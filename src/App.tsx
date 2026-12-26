@@ -23,6 +23,11 @@ import Staff from "@/pages/modules/Staff";
 import Reports from "@/pages/modules/Reports";
 import Portal from "@/pages/modules/Portal";
 import SettingsPage from "@/pages/modules/Settings";
+import Platform from "@/pages/modules/Platform";
+import Admissions from "@/pages/modules/Admissions";
+import Profile from "@/pages/modules/Profile";
+import Notifications from "@/pages/modules/Notifications";
+import Help from "@/pages/modules/Help";
 import NotFound from "@/pages/NotFound";
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -67,6 +72,8 @@ export default function App() {
       <Route path="/reset-password" element={<GuestOnly><ResetPassword /></GuestOnly>} />
 
       <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+      <Route path="/platform" element={<Protected><Platform /></Protected>} />
+      <Route path="/admissions" element={<Protected><Admissions /></Protected>} />
       <Route path="/students" element={<Protected><Students /></Protected>} />
       <Route path="/teachers" element={<Protected><Teachers /></Protected>} />
       <Route path="/classes" element={<Protected><Classes /></Protected>} />
@@ -82,6 +89,9 @@ export default function App() {
       <Route path="/reports" element={<Protected><Reports /></Protected>} />
       <Route path="/portal" element={<Protected><Portal /></Protected>} />
       <Route path="/settings" element={<Protected><SettingsPage /></Protected>} />
+      <Route path="/profile" element={<Protected><Profile /></Protected>} />
+      <Route path="/notifications" element={<Protected><Notifications /></Protected>} />
+      <Route path="/help" element={<Protected><Help /></Protected>} />
       <Route path="*" element={<Protected><NotFound /></Protected>} />
     </Routes>
   );

@@ -9,7 +9,8 @@ export type Role = "Super Admin" | "School Admin" | "Principal" | "Teacher" | "S
 export type Accent = "red" | "rose" | "orange";
 
 export interface SchoolInfo { name: string; tagline: string; address: string; phone: string; email: string; principal: string; academicYear: string; }
-export interface StaffRec { id: string; name: string; email: string; phone: string; department: string; designation: string; subjects: string[]; joinedAt: string; salary: number; status: "Active" | "On Leave"; }
+export interface StaffRec { id: string; name: string; email: string; phone: string; department: string; designation: string; subjects: string[]; joinedAt: string; salary: number; status: "Active" | "On Leave"; empId?: string; qualification?: string; experience?: number; }
+export interface ApplicationRec { id: string; name: string; gradeApplied: string; parentName: string; phone: string; stage: "Applied" | "Interview" | "Admitted" | "Rejected"; appliedOn: string; notes?: string; }
 export interface StudentRec { id: string; admNo: string; name: string; gender: "Male" | "Female"; dob: string; classId: string; rollNo: number; parentName: string; parentPhone: string; address: string; status: "Active" | "Inactive"; joinedAt: string; }
 export interface ClassRec { id: string; name: string; section: string; classTeacherId: string; subjects: string[]; }
 export interface AttendanceRec { id: string; date: string; classId: string; studentId: string; status: "Present" | "Absent" | "Late"; }
@@ -22,7 +23,7 @@ export interface BookRec { id: string; title: string; author: string; category: 
 export interface VehicleRec { id: string; number: string; route: string; driver: string; capacity: number; studentIds: string[]; }
 export interface SlotRec { id: string; classId: string; day: string; period: number; subject: string; teacherId: string; }
 export interface ActivityRec { id: string; type: string; message: string; actor: string; at: string; }
-export interface UserRec { id: string; name: string; email: string; password: string; role: Role; staffId?: string; studentId?: string; }
+export interface UserRec { id: string; name: string; email: string; password: string; role: Role; phone?: string; staffId?: string; studentId?: string; }
 
 export interface DB {
   school: SchoolInfo;
@@ -40,24 +41,26 @@ export interface DB {
   vehicles: VehicleRec[];
   timetable: SlotRec[];
   activities: ActivityRec[];
-  settings: { accent: Accent };
+  applications: ApplicationRec[];
+  settings: { accent: Accent; theme?: "dark" | "light"; lastReadAt?: string };
 }
 
 /* ============ role access ============ */
 
 export const ALL_MODULES = [
-  "/dashboard", "/students", "/teachers", "/classes", "/attendance", "/timetable",
-  "/exams", "/fees", "/homework", "/notices", "/library", "/transport", "/staff", "/reports", "/portal", "/settings",
+  "/dashboard", "/platform", "/students", "/admissions", "/teachers", "/classes", "/attendance", "/timetable",
+  "/exams", "/fees", "/homework", "/notices", "/library", "/transport", "/staff", "/reports", "/portal",
+  "/profile", "/notifications", "/help", "/settings",
 ];
 
 export const ROLE_ACCESS: Record<Role, string[]> = {
   "Super Admin": ALL_MODULES,
   "School Admin": ALL_MODULES,
-  "Principal": ["/dashboard", "/students", "/teachers", "/classes", "/attendance", "/timetable", "/exams", "/fees", "/homework", "/notices", "/library", "/transport", "/reports", "/settings"],
-  "Teacher": ["/dashboard", "/students", "/attendance", "/homework", "/exams", "/timetable", "/notices"],
-  "Student": ["/portal", "/homework", "/timetable", "/notices"],
-  "Parent": ["/portal", "/fees", "/notices"],
-  "Accountant": ["/dashboard", "/students", "/fees", "/reports", "/notices"],
+  "Principal": ["/dashboard", "/students", "/admissions", "/teachers", "/classes", "/attendance", "/timetable", "/exams", "/fees", "/homework", "/notices", "/library", "/transport", "/reports", "/profile", "/notifications", "/help", "/settings"],
+  "Teacher": ["/dashboard", "/students", "/attendance", "/homework", "/exams", "/timetable", "/notices", "/profile", "/notifications", "/help"],
+  "Student": ["/portal", "/homework", "/timetable", "/notices", "/profile", "/notifications", "/help"],
+  "Parent": ["/portal", "/fees", "/notices", "/profile", "/notifications", "/help"],
+  "Accountant": ["/dashboard", "/students", "/fees", "/reports", "/notices", "/profile", "/notifications", "/help"],
 };
 
 export function defaultLanding(role: Role): string {
@@ -81,8 +84,12 @@ function seed(): DB {
 
   // Staff
   const designations = ["Senior Teacher", "Teacher", "Head of Department", "Teacher", "Lab Instructor", "Teacher", "Teacher", "Senior Teacher", "Teacher", "Sports Coach"];
+  const quals = ["M.Sc Mathematics", "M.A English", "M.Sc Physics", "M.Com", "B.Tech CSE", "M.A History", "M.Sc Chemistry", "M.A Political Science", "B.P.Ed", "M.Sc Biology"];
   const staff: StaffRec[] = TEACHER_NAMES.map(([name, dept, subj], i) => ({
     id: "stf" + (i + 1),
+    empId: "EMP" + (101 + i),
+    qualification: quals[i % quals.length],
+    experience: 3 + ((i * 5) % 15),
     name: name as string,
     email: (name as string).split(" ")[0].toLowerCase() + "@gooschool.io",
     phone: "+91 9" + String(700000000 + i * 111111),
@@ -93,6 +100,18 @@ function seed(): DB {
     salary: 38000 + i * 2500,
     status: i === 6 ? "On Leave" : "Active",
   }));
+
+  // Admissions pipeline
+  const now = new Date();
+  const daysAgo = (n: number) => new Date(now.getTime() - n * 86400000).toISOString().slice(0, 10);
+  const applications: ApplicationRec[] = [
+    { id: "app1", name: "Ishita Verma", gradeApplied: "Class 6", parentName: "Rajesh Verma", phone: "+91 98480 11223", stage: "Interview", appliedOn: daysAgo(4), notes: "Entrance test scheduled" },
+    { id: "app2", name: "Arjun Nair", gradeApplied: "Class 9", parentName: "Sunita Nair", phone: "+91 98480 44556", stage: "Applied", appliedOn: daysAgo(2) },
+    { id: "app3", name: "Meera Krishnan", gradeApplied: "Class 6", parentName: "Anand Krishnan", phone: "+91 98480 77889", stage: "Admitted", appliedOn: daysAgo(9), notes: "Fee payment pending" },
+    { id: "app4", name: "Kabir Singh", gradeApplied: "Class 9", parentName: "Harpreet Singh", phone: "+91 98480 33221", stage: "Applied", appliedOn: daysAgo(1) },
+    { id: "app5", name: "Ananya Iyer", gradeApplied: "Class 6", parentName: "Lakshmi Iyer", phone: "+91 98480 66554", stage: "Rejected", appliedOn: daysAgo(14), notes: "Seats full for the term" },
+    { id: "app6", name: "Vivaan Reddy", gradeApplied: "Class 9", parentName: "Prakash Reddy", phone: "+91 98480 90901", stage: "Interview", appliedOn: daysAgo(6) },
+  ];
 
   // Classes
   const classes: ClassRec[] = CLASS_SEED.map((c, i) => ({
@@ -226,7 +245,7 @@ function seed(): DB {
     { id: "u7", name: "Nandita Roy", email: "accountant@gooschool.io", password: "Account@123", role: "Accountant" },
   ];
 
-  return { school, users, staff, students, classes, attendance, exams, marks, fees, homework, notices, books, vehicles, timetable, activities, settings: { accent: "red" } };
+  return { school, users, staff, students, classes, attendance, exams, marks, fees, homework, notices, applications, books, vehicles, timetable, activities, settings: { accent: "red" } };
 }
 
 function nowStampP(minsAgo: number): string {
@@ -251,7 +270,11 @@ function load(): DB {
     const raw = localStorage.getItem(DB_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as DB;
-      if (parsed && parsed.users && parsed.students) return parsed;
+      if (parsed && parsed.users && parsed.students) {
+        parsed.applications = parsed.applications ?? seed().applications;
+        parsed.settings = { ...parsed.settings };
+        return parsed;
+      }
     }
   } catch { /* ignore */ }
   return seed();
@@ -265,6 +288,8 @@ interface StoreCtx {
   logout: () => void;
   can: (path: string) => boolean;
   setAccent: (a: Accent) => void;
+  theme: "dark" | "light";
+  setTheme: (t: "dark" | "light") => void;
   update: (fn: (d: DB) => void, activity?: { type: string; message: string }) => void;
   resetDemo: () => void;
 }
@@ -291,6 +316,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     r.setProperty("--brand-strong", strong);
     r.setProperty("--brand-soft", soft);
     r.setProperty("--accent", strong);
+    document.documentElement.classList.toggle("light", db.settings.theme === "light");
   }, [db]);
 
   const user = db?.users.find((u) => u.id === userId) ?? null;
@@ -338,7 +364,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return <div className="min-h-screen bg-background" />;
   }
 
-  return <Ctx.Provider value={{ ready, db, user, login, logout, can, setAccent: (a) => update((d) => { d.settings.accent = a; }), update, resetDemo }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ ready, db, user, login, logout, can, setAccent: (a) => update((d) => { d.settings.accent = a; }), theme: db.settings.theme === "light" ? "light" : "dark", setTheme: (t) => update((d) => { d.settings.theme = t; }), update, resetDemo }}>{children}</Ctx.Provider>;
 }
 
 export function useStore(): StoreCtx {

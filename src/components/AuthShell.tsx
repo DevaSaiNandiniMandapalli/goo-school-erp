@@ -27,7 +27,7 @@ export function AuthShell({ title, subtitle, children, footer, notice }: {
             Innovate. Secure.<br /><span className="text-brand-strong text-glow">Grow.</span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted">
-            Join the G∞ Solutions workspace — users, projects, analytics and security in one place.
+            One connected workspace for students, teachers, academics, finance and school operations.
           </p>
         </div>
 

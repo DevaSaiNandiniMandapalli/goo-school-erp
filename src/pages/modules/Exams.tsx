@@ -176,7 +176,7 @@ export default function Exams() {
       <Modal open={!!report} onClose={() => setReportStudent(null)} title={report ? "Report Card — " + report.student.name : ""}>
         {report && exam && (
           <div>
-            <div className="mb-4 flex items-center justify-between rounded-xl border border-brand/25 bg-[#12060a] px-4 py-3">
+            <div className="mb-4 flex items-center justify-between rounded-xl border border-brand/25 panel-dark px-4 py-3">
               <div>
                 <p className="text-xs text-muted">{exam.name} · {exam.term}</p>
                 <p className="font-display text-lg font-bold text-white">{report.pct}% overall</p>

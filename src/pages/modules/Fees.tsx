@@ -152,7 +152,7 @@ export default function Fees() {
       {/* receipt modal */}
       <Modal open={!!receipt} onClose={() => setReceipt(null)} title="Fee Receipt">
         {receipt && (
-          <div className="rounded-2xl border border-brand/25 bg-[#12060a] p-5">
+          <div className="rounded-2xl border border-brand/25 panel-dark p-5">
             <div className="flex items-center justify-between border-b border-line pb-3">
               <div>
                 <p className="font-display text-sm font-bold text-white">{db.school.name}</p>

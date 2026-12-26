@@ -5,7 +5,7 @@ import { useStore } from "@/lib/store";
 import { PageHeader, ExportBtn, exportCsv } from "@/components/crud";
 import { cn, inr } from "@/lib/utils";
 
-const tooltipCls = { borderRadius: 12, border: "1px solid #232c3d", background: "#111722", fontSize: 12, color: "#f2f4f8", boxShadow: "0 8px 24px rgba(0,0,0,0.5)" };
+const tooltipCls = { borderRadius: 12, border: "1px solid var(--line)", background: "var(--surface)", fontSize: 12, color: "var(--fg)", boxShadow: "0 8px 24px rgba(0,0,0,0.5)" };
 const TABS = [
   { id: "academic", label: "Academic", icon: TrendingUp },
   { id: "attendance", label: "Attendance", icon: ClipboardCheck },
@@ -90,9 +90,9 @@ export default function Reports() {
             <h2 className="font-display text-base font-bold text-white">Average performance by class</h2>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={academic.perClass} margin={{ top: 16, right: 5, bottom: 0, left: -22 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
-                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
+                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
                 <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Average"]} cursor={{ fill: "rgba(242,13,24,0.08)" }} />
                 <Bar dataKey="value" fill="#f20d18" radius={[6, 6, 0, 0]} animationDuration={1000} />
               </BarChart>
@@ -124,9 +124,9 @@ export default function Reports() {
             <h2 className="font-display text-base font-bold text-white">School-wide daily attendance %</h2>
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={attendance.trend} margin={{ top: 16, right: 10, bottom: 0, left: -22 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
-                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
+                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
                 <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Present"]} />
                 <Line type="monotone" dataKey="value" stroke="#f20d18" strokeWidth={2.5} dot={{ r: 3, fill: "#f20d18" }} animationDuration={1000} />
               </LineChart>
@@ -136,9 +136,9 @@ export default function Reports() {
             <h2 className="font-display text-base font-bold text-white">Attendance by class (all recorded days)</h2>
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={attendance.perClass} layout="vertical" margin={{ top: 0, right: 20, bottom: 0, left: -10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" horizontal={false} />
-                <XAxis type="number" domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
-                <YAxis type="category" dataKey="label" width={56} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" horizontal={false} />
+                <XAxis type="number" domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
+                <YAxis type="category" dataKey="label" width={56} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
                 <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Present"]} cursor={{ fill: "rgba(242,13,24,0.08)" }} />
                 <Bar dataKey="value" fill="#f20d18" radius={[0, 6, 6, 0]} animationDuration={1000} />
               </BarChart>
@@ -153,9 +153,9 @@ export default function Reports() {
             <h2 className="font-display text-base font-bold text-white">Collection by term</h2>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={financial.perTerm} margin={{ top: 16, right: 5, bottom: 0, left: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" vertical={false} />
-                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
-                <YAxis tickFormatter={(v: number) => "₹" + (v / 1000) + "k"} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "#8b93a7" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+                <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
+                <YAxis tickFormatter={(v: number) => "₹" + (v / 1000) + "k"} tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: "var(--fg-muted)" }} />
                 <Tooltip contentStyle={tooltipCls} formatter={(v) => inr(Number(v))} cursor={{ fill: "rgba(242,13,24,0.08)" }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Bar dataKey="Collected" fill="#10b981" radius={[6, 6, 0, 0]} animationDuration={1000} />

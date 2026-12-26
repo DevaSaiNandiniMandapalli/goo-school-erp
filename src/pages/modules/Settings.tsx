@@ -12,7 +12,7 @@ const ACCENT_OPTIONS: Array<{ id: Accent; label: string; color: string }> = [
 ];
 
 export default function SettingsPage() {
-  const { db, update, setAccent, resetDemo, user } = useStore();
+  const { db, update, setAccent, setTheme, theme, resetDemo, user } = useStore();
   const [school, setSchool] = useState(db.school);
 
   function saveSchool() {
@@ -53,6 +53,14 @@ export default function SettingsPage() {
           <div className="card p-6 animate-fade-up" style={{ animationDelay: "90ms" }}>
             <h2 className="font-display text-base font-bold text-white">Appearance</h2>
             <p className="mt-1 text-xs text-muted">Pick your brand accent — the whole interface follows.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {([["dark", "Dark", "Moon"], ["light", "Light", "Sun"]] as const).map(([t, label]) => (
+                <button key={t} onClick={() => setTheme(t)}
+                  className={"rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all " + (theme === t ? "border-brand/60 bg-brand/10 text-foreground" : "border-line text-muted hover:text-foreground")}>
+                  {label}
+                </button>
+              ))}
+            </div>
             <div className="mt-4 flex gap-3">
               {ACCENT_OPTIONS.map((a) => (
                 <button key={a.id} onClick={() => setAccent(a.id)}

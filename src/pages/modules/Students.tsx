@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { Users, UserPlus, Pencil, Trash2, Plus } from "lucide-react";
 import { useStore, type StudentRec } from "@/lib/store";
 import { toast } from "@/components/toast";
-import { PageHeader, DataTable, Modal, SearchBox, Select, Field, PrimaryBtn, GhostBtn, StatusChip, ExportBtn, exportCsv, inputCls } from "@/components/crud";
-import { initials, avatarColor, cn } from "@/lib/utils";
+import { PageHeader, DataTable, Modal, SearchBox, Select, Field, PrimaryBtn, GhostBtn, StatusChip, ExportBtn, exportCsv, inputCls, Avatar } from "@/components/crud";
+import { cn } from "@/lib/utils";
 
 const blank = (classId: string): StudentRec => ({
   id: "", admNo: "", name: "", gender: "Male", dob: "2015-01-01", classId, rollNo: 1,
@@ -82,7 +82,7 @@ export default function Students() {
           { key: "admNo", label: "Adm No", render: (r) => <span className="font-mono text-xs text-muted">{r.admNo}</span> },
           { key: "name", label: "Student", render: (r) => (
             <span className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-bold text-white ring-1 ring-white/10" style={{ background: avatarColor(r.id + r.name) }}>{initials(r.name)}</span>
+              <Avatar name={r.name} seed={r.id} />
               <span><span className="block font-semibold">{r.name}</span><span className="block text-xs text-muted">{r.gender} · DOB {r.dob}</span></span>
             </span>
           ) },

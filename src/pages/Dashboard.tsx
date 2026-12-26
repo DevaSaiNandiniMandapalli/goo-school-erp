@@ -11,8 +11,8 @@ import { cn, timeAgo, inr, todayISO } from "@/lib/utils";
 import { PageHeader } from "@/components/crud";
 
 const tooltipCls = {
-  borderRadius: 12, border: "1px solid #232c3d", background: "#111722",
-  fontSize: 12, color: "#f2f4f8", boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
+  borderRadius: 12, border: "1px solid var(--line)", background: "var(--surface)",
+  fontSize: 12, color: "var(--fg)", boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
 };
 
 export default function Dashboard() {
@@ -145,9 +145,9 @@ export default function Dashboard() {
                       <stop offset="100%" stopColor="#f20d18" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" vertical={false} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
-                  <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
+                  <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
                   <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Present"]} />
                   <Area type="monotone" dataKey="value" stroke="#f20d18" strokeWidth={2.5} fill="url(#attFill)" dot={{ r: 3, fill: "#f20d18" }} animationDuration={1100} />
                 </AreaChart>
@@ -157,9 +157,9 @@ export default function Dashboard() {
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">Exam performance (avg %)</p>
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={data.perf} margin={{ top: 5, right: 5, bottom: 0, left: -22 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" vertical={false} />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
-                  <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" vertical={false} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
+                  <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
                   <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Average"]} cursor={{ fill: "rgba(242,13,24,0.08)" }} />
                   <Bar dataKey="value" fill="#f20d18" radius={[6, 6, 0, 0]} animationDuration={1100} />
                 </BarChart>
@@ -218,9 +218,9 @@ export default function Dashboard() {
           <p className="mb-3 mt-1 text-xs text-muted">{data.markedToday ? "Present % per class today" : "Attendance not marked yet today"}</p>
           <ResponsiveContainer width="100%" height={210}>
             <BarChart data={data.byClass} layout="vertical" margin={{ top: 0, right: 10, bottom: 0, left: -10 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#232c3d" horizontal={false} />
-              <XAxis type="number" domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
-              <YAxis type="category" dataKey="label" width={52} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "#8b93a7" }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" horizontal={false} />
+              <XAxis type="number" domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
+              <YAxis type="category" dataKey="label" width={52} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: "var(--fg-muted)" }} />
               <Tooltip contentStyle={tooltipCls} formatter={(v) => [v + "%", "Present"]} cursor={{ fill: "rgba(242,13,24,0.08)" }} />
               <Bar dataKey="value" fill="#f20d18" radius={[0, 6, 6, 0]} animationDuration={1100} />
             </BarChart>

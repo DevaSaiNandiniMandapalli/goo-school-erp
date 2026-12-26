@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { GraduationCap, Pencil, Trash2, Plus, Save } from "lucide-react";
 import { useStore, type StaffRec } from "@/lib/store";
 import { toast } from "@/components/toast";
-import { PageHeader, DataTable, Modal, SearchBox, Select, Field, PrimaryBtn, GhostBtn, StatusChip, ExportBtn, exportCsv, inputCls } from "@/components/crud";
+import { PageHeader, DataTable, Modal, SearchBox, Select, Field, PrimaryBtn, GhostBtn, StatusChip, ExportBtn, exportCsv, inputCls, Avatar } from "@/components/crud";
 import { SUBJECT_LIST } from "@/lib/schoolSeed";
-import { initials, avatarColor, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const blank: StaffRec = { id: "", name: "", email: "", phone: "", department: "Mathematics", designation: "Teacher", subjects: [], joinedAt: new Date().toISOString().slice(0, 10), salary: 40000, status: "Active" };
 
@@ -56,7 +56,7 @@ export default function Teachers() {
         <SearchBox value={q} onChange={setQ} placeholder="Search name, email, subject…" />
         <Select label="Department" value={deptF} onChange={setDeptF} options={[{ value: "all", label: "All departments" }, ...depts.map((d) => ({ value: d, label: d }))]} />
         <div className="flex-1" />
-        <ExportBtn onClick={() => exportCsv("teachers.csv", rows.map((r) => ({ name: r.name, email: r.email, department: r.department, designation: r.designation, subjects: r.subjects.join("; "), status: r.status })))} />
+        <ExportBtn onClick={() => exportCsv("teachers.csv", rows.map((r) => ({ empId: r.empId ?? "", name: r.name, email: r.email, phone: r.phone, department: r.department, designation: r.designation, qualification: r.qualification ?? "", experience: r.experience ?? "", subjects: r.subjects.join("; "), status: r.status })))} />
       </div>
 
       <DataTable
@@ -64,8 +64,8 @@ export default function Teachers() {
         columns={[
           { key: "name", label: "Teacher", render: (r) => (
             <span className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-bold text-white ring-1 ring-white/10" style={{ background: avatarColor(r.id + r.name) }}>{initials(r.name)}</span>
-              <span><span className="block font-semibold">{r.name}</span><span className="block text-xs text-muted">{r.email}</span></span>
+              <Avatar name={r.name} seed={r.id} />
+              <span><span className="block font-semibold">{r.name} <span className="ml-1 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-bold text-muted ring-1 ring-line">{r.empId}</span></span><span className="block text-xs text-muted">{r.email} · {r.qualification} · {r.experience} yrs exp</span></span>
             </span>
           ) },
           { key: "dept", label: "Department", render: (r) => <span>{r.department}</span> },
@@ -91,6 +91,9 @@ export default function Teachers() {
               <Field label="Phone"><input className={inputCls} value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} /></Field>
               <Field label="Department"><input className={inputCls} value={draft.department} onChange={(e) => setDraft({ ...draft, department: e.target.value })} /></Field>
               <Field label="Designation"><input className={inputCls} value={draft.designation} onChange={(e) => setDraft({ ...draft, designation: e.target.value })} /></Field>
+              <Field label="Employee ID"><input className={inputCls} value={draft.empId ?? ""} onChange={(e) => setDraft({ ...draft, empId: e.target.value })} placeholder="EMP101" /></Field>
+              <Field label="Qualification"><input className={inputCls} value={draft.qualification ?? ""} onChange={(e) => setDraft({ ...draft, qualification: e.target.value })} placeholder="M.Sc Physics" /></Field>
+              <Field label="Experience (years)"><input type="number" min={0} className={inputCls} value={draft.experience ?? 0} onChange={(e) => setDraft({ ...draft, experience: Number(e.target.value) })} /></Field>
               <Field label="Monthly salary (₹)"><input type="number" min={0} className={inputCls} value={draft.salary} onChange={(e) => setDraft({ ...draft, salary: Number(e.target.value) })} /></Field>
               <Field label="Joined on"><input type="date" className={inputCls} value={draft.joinedAt} onChange={(e) => setDraft({ ...draft, joinedAt: e.target.value })} /></Field>
               <Field label="Status"><Select label="Status" value={draft.status} onChange={(v) => setDraft({ ...draft, status: v as StaffRec["status"] })} options={[{ value: "Active", label: "Active" }, { value: "On Leave", label: "On Leave" }]} /></Field>
