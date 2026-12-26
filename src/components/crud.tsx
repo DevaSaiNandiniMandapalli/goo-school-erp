@@ -9,7 +9,7 @@ export function PageHeader({ icon: Icon, title, subtitle, action }: {
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3 animate-fade-up">
       <div>
         <h1 className="flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/15 text-brand-strong ring-1 ring-brand/30">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand-strong ring-1 ring-brand/20">
             <Icon className="h-5 w-5" />
           </span>
           {title}

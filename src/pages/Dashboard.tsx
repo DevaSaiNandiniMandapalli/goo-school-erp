@@ -6,7 +6,6 @@ import {
 import { Link } from "react-router-dom";
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { useStore } from "@/lib/store";
-import { RedGlobe } from "@/components/visuals";
 import { cn, timeAgo, inr, todayISO } from "@/lib/utils";
 import { PageHeader } from "@/components/crud";
 
@@ -82,24 +81,15 @@ export default function Dashboard() {
   return (
     <div className="space-y-5">
       {/* welcome banner */}
-      <section className="relative overflow-hidden rounded-2xl border border-brand/25 bg-[#0c0507] px-6 py-7 sm:px-8 animate-fade-up">
-        <div className="pointer-events-none absolute inset-0" style={{
-          background: "radial-gradient(720px 260px at 85% 55%, rgba(242,13,24,0.30), transparent 62%), radial-gradient(520px 220px at 12% -30%, rgba(242,13,24,0.20), transparent 60%)",
-        }} />
-        <div className="grid-pattern pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(600px_300px_at_80%_50%,black,transparent)]" />
-        <RedGlobe className="absolute -right-4 top-1/2 hidden h-[190%] w-auto -translate-y-1/2 opacity-90 animate-breathe sm:block [mask-image:linear-gradient(to_left,black_55%,transparent_96%)]" />
-        <div className="relative max-w-xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand-strong ring-1 ring-brand/30">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-brand-strong" />
-            {db.school.name} · {db.school.academicYear}
-          </span>
-          <h1 className="mt-4 font-display text-[26px] font-extrabold leading-tight tracking-tight text-white sm:text-[32px]">
-            Welcome Back, <span className="text-brand-strong text-glow">{user?.name.split(" ")[0]}</span>! 👋
+      <section className="card flex flex-wrap items-center justify-between gap-4 px-6 py-6 animate-fade-up">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">{db.school.name} · {db.school.academicYear}</p>
+          <h1 className="mt-1.5 font-display text-[24px] font-bold leading-tight tracking-tight text-white sm:text-[28px]">
+            Welcome back, <span className="text-brand-strong">{user?.name.split(" ")[0]}</span>
           </h1>
-          <p className="mt-2 text-sm text-muted sm:text-[15px]">
-            {user?.role} · Manage your school efficiently with G∞ Solutions
-          </p>
+          <p className="mt-1 text-sm text-muted">{user?.role} · Here's what's happening at school today.</p>
         </div>
+        <span className="h-10 w-1 rounded-full bg-brand" aria-hidden />
       </section>
 
       {/* KPI cards */}

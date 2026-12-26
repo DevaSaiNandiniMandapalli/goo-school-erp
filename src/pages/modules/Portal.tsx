@@ -55,7 +55,7 @@ export default function Portal() {
 
       {/* student card */}
       <div className="card relative mb-5 overflow-hidden p-6 animate-fade-up">
-        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(420px 180px at 90% 20%, rgba(242,13,24,0.16), transparent 60%)" }} />
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(420px 180px at 90% 20%, rgba(242,13,24,0.06), transparent 60%)" }} />
         <div className="relative flex flex-wrap items-center gap-5">
           <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-rose-800 font-display text-xl font-extrabold text-white glow-red-sm">
             {student.name.split(" ").map((p) => p[0]).join("")}

@@ -121,7 +121,7 @@ export function AppLayout({ user, children }: { user: UserRec; children: React.R
                   className={({ isActive }) => cn(
                     "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all",
                     isActive
-                      ? "bg-gradient-to-r from-brand to-[#9e0a10] font-semibold text-white glow-red-sm"
+                      ? "bg-brand/10 font-semibold text-brand-strong"
                       : "text-muted hover:bg-surface-2 hover:text-foreground",
                   )}>
                   <n.icon className="h-[18px] w-[18px]" />
@@ -137,16 +137,16 @@ export function AppLayout({ user, children }: { user: UserRec; children: React.R
       </nav>
 
       <div className="p-4">
-        <div className="panel-dark relative overflow-hidden rounded-2xl border border-brand/25 bg-[#120407] p-4 text-center">
-          <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(220px 120px at 50% 0%, rgba(242,13,24,0.28), transparent 65%)" }} />
-          <div className="relative mx-auto h-20 w-20">
-            <div className="absolute inset-0 -m-2.5 rounded-full border border-brand/25" aria-hidden />
-            <OrbEmblem className="h-20 w-20 animate-breathe" />
+        <div className="rounded-2xl border border-line bg-surface-2/50 p-4">
+          <div className="flex items-center gap-2.5">
+            <OrbEmblem className="h-8 w-8 shrink-0" />
+            <div>
+              <p className="font-display text-[13px] font-bold text-white">Smart School ERP Pro</p>
+              <p className="text-[11px] leading-snug text-muted">Multi-school, AI insights & mobile app</p>
+            </div>
           </div>
-          <p className="relative mt-2 font-display text-sm font-bold text-white">Smart School ERP Pro</p>
-          <p className="relative mt-1 text-[11px] leading-snug text-muted">Multi-school, AI insights & mobile app</p>
           <button onClick={() => toast("info", "ERP Pro is coming soon — you're on the early access list.")}
-            className="relative mt-3 w-full rounded-lg bg-brand py-2 text-xs font-bold text-white glow-red-sm transition-all hover:bg-brand-strong active:scale-[0.98]">
+            className="mt-3 w-full rounded-lg border border-brand/40 py-2 text-xs font-bold text-brand-strong transition-colors hover:bg-brand/10">
             Upgrade to Pro
           </button>
         </div>
